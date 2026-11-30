@@ -67,6 +67,7 @@ export const NAV = [
     items: [
       ["Academic Approach", "/academics#approach"],
       ["Subject Combinations", "/academics#subjects"],
+      ["NEET & JEE Preparation", "/academics#entrance"],
       ["Exam Results", "/academics#results"],
       ["In the Spotlight", "/news"],
     ],

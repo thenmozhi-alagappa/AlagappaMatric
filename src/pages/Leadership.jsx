@@ -34,7 +34,7 @@ export default function Leadership() {
               <p><strong>{principal.quals}</strong></p>
               <div className="profile__message">
                 {principal.message.map((t, i) => <p key={i} className={i === 0 ? "profile__salute" : undefined}>{t}</p>)}
-                <p className="profile__sign"><b>{principal.name}</b><br />{principal.role}</p>
+                <p className="profile__sign">Warm regards,<br /><b>{principal.signName}</b><br />{principal.role}, {SITE.fullName}</p>
               </div>
             </div>
           </article>

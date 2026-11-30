@@ -8,10 +8,10 @@
 // Homepage slideshow. `position` is the photo's focus point (CSS background-position):
 // "center 0%" keeps the very top, "center 50%" the middle. Lower % = show more of the top.
 export const heroSlides = [
-  { src: "/images/life/students-group-3-1800.jpg", position: "center 18%" },
-  { src: "/images/campus/matric-campus-new-1800.jpg", position: "center 8%" },
-  { src: "/images/life/seniors-reading-1800.jpg", position: "center 20%" },
-  { src: "/images/life/primary-activity-3-1800.jpg", position: "center 35%" },
+  { src: "/images/life/students-group-3-1800.jpg", position: "center 18%", caption: "Friends across classes" },
+  { src: "/images/campus/matric-campus-new-1800.jpg", position: "center 8%", caption: "VE. Ramanathan Building, our campus" },
+  { src: "/images/life/seniors-reading-1800.jpg", position: "center 20%", caption: "Senior students learning together" },
+  { src: "/images/life/primary-activity-3-1800.jpg", position: "center 35%", caption: "Primary classroom activity" },
 ];
 export const heroWords = ["curiosity.", "character.", "excellence.", "community.", "tomorrow."];
 
@@ -190,6 +190,28 @@ export const subjectGroups = [
   { title: "Group 7", subjects: ["Economics", "Commerce", "Accountancy", "History"] },
 ];
 
+// NEET & JEE entrance preparation (Academics page → #entrance). Edit the text here.
+export const entranceExams = [
+  {
+    exam: "NEET", full: "National Eligibility cum Entrance Test",
+    goal: "For careers in Medicine (MBBS, BDS) and allied health sciences.",
+    subjects: ["Physics", "Chemistry", "Biology (Botany & Zoology)"],
+    groups: "Group 2, Group 3 and Group 4",
+  },
+  {
+    exam: "JEE", full: "Joint Entrance Examination (Main & Advanced)",
+    goal: "For Engineering and Technology at the IITs, NITs and top colleges.",
+    subjects: ["Physics", "Chemistry", "Mathematics"],
+    groups: "Group 1 and Group 2",
+  },
+];
+export const entranceSupport = [
+  ["Integrated with XI–XII", "Entrance topics are taught alongside the board syllabus, so students prepare for both at once."],
+  ["Practice tests", "Regular tests in the NEET and JEE pattern to build speed, accuracy and exam confidence."],
+  ["Doubt clearing", "Teachers give personal attention to every student's doubts and weak areas."],
+  ["Guidance", "Help with exam registration, choosing courses and counselling after the results."],
+];
+
 // Merit concession for Class XI admission, based on Class X marks (from the 2025–26 poster)
 export const concessions = [
   ["475 & above", "100% concession"],
@@ -360,6 +382,17 @@ export const faqs = [
 // Pop-up posters shown when the website opens (once per visit).
 // To add one: put the image in /public/images/announcements and add a line here.
 // `link` is optional — where "Read more" goes.
+// Scrolling announcement strip under the navbar. [text, link] — newest first.
+export const marquee = [
+  ["Admission enquiry: fill in our online form and the school office will contact you", "/contact#enquire"],
+  ["Class XII 2025–26: AL. Meyyammai tops the school with 593/600", "/academics#results"],
+  ["Class X 2025–26: S S. Nandakishore tops the school with 487/500", "/academics#results"],
+  ["K. Harish (X-A): Gold in 110m hurdles & Silver in triple jump, Chief Minister's Trophy 2026–27", "/campus-life#achievements"],
+  ["Kothai Meenakshi (VI): 2nd place in Traditional Yoga, Chief Minister's Trophy 2026", "/campus-life#achievements"],
+  ["+1 (Class XI) Registration Form is available: download now", "/forms/xi-registration-form.pdf"],
+  ["Merit concession for Class XI: 475 & above 100% · 450–474 50%", "/academics#subjects"],
+];
+
 export const announcements = [
   { src: "/images/announcements/harish-cm-trophy-2026.jpg", alt: "K. Harish, 10th Standard A: Gold in 110m hurdles and Silver in triple jump at the Chief Minister Trophy 2026–27 district level", link: "/news" },
   { src: "/images/announcements/kothai-meenakshi-yoga-2026.jpg", alt: "Kothai Meenakshi, 6th Standard: 2nd place in Traditional Yoga at the Chief Minister's Trophy 2026", link: "/news" },
@@ -376,19 +409,23 @@ export const trustManagement = [
   ["Mr. G. Naresh Kumar", "Trustee"],
 ];
 
-// Principal (placeholder until the new details are ready) & Headmistress.
-// Fill in name, quals, img (e.g. "/images/founders/principal.jpg"), email, phone and message.
-// Empty img shows a "Photo coming soon" box; empty email/phone are hidden.
+// Principal & Headmistress. img: 4:5 portrait (640x800) in /public/images/founders.
 export const principal = {
-  name: "Principal's Name",
-  quals: "Qualifications",
+  name: "G. Nehru",
+  signName: "G. Nehru",
+  quals: "M.Sc., B.Ed.",
   role: "Principal",
-  img: "",
+  img: "/images/founders/principal-nehru-800.jpg",
   email: "nehru@alagappa.org",
   phone: "",
   message: [
-    "Dear Parents,",
-    "The Principal's message will be added here soon.",
+    "Welcome to Alagappa Matriculation Higher Secondary School!",
+    "It gives me immense pleasure to welcome you to Alagappa Matriculation Higher Secondary School, where education goes beyond textbooks and classrooms. We believe that every child is unique, with immense potential to learn, grow, explore and excel.",
+    "Our vision is to provide a stimulating and supportive learning environment that nurtures academic excellence, builds strong character and develops confident, responsible and compassionate individuals. We place equal importance on knowledge, discipline, values and life skills, empowering our students to face the challenges of an ever-changing world.",
+    "At Alagappa, learning is a holistic experience. Along with academic achievement, we encourage students to participate in sports, cultural events, creative pursuits and various extracurricular activities. These opportunities help develop leadership, teamwork, creativity, resilience and a spirit of innovation.",
+    "We firmly believe that the partnership between parents and the school is essential to a child's success. With the collective commitment of our dedicated teachers, supportive parents and enthusiastic students, we strive to create an environment where every learner is encouraged to discover their strengths and achieve their fullest potential.",
+    "As we continue our journey towards excellence, we remain committed to shaping not just successful students, but responsible citizens and future leaders who will make a positive difference in society.",
+    "Together, let us inspire young minds, nurture strong values and build a brighter future.",
   ],
 };
 export const headmistress = {

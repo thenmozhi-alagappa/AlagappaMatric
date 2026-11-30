@@ -43,7 +43,6 @@ export default function Facilities() {
             <Eyebrow>Hostel Life</Eyebrow>
             <h2 className="h2">A home away from home.</h2>
             <p className="lead">Our hostels offer a safe, disciplined and caring environment, with nutritious food, supervised study hours and time for recreation.</p>
-            <Link className="link-arrow" to="/contact#enquire">Enquire about Hostel</Link>
           </div>
         </div>
       </section>

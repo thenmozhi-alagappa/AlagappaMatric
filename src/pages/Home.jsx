@@ -1,12 +1,12 @@
 import { FlyingBook, KaraikudiMap, PalmSilhouette, OrbitEmblem, BookIcon, TrophyIcon } from "../components/Illustrations.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { img } from "../data/site.js";
+import { SITE, img } from "../data/site.js";
 import {
   heroSlides, heroWords, stats, stages, features, values,
-  testimonials, pathways, events, gallery, news,
+  testimonials, pathways, events, gallery, news, entranceExams,
 } from "../data/content.js";
-import { T, srcSetFor, Eyebrow, SectionHead, CtaBanner, PathwayCard, NewsCard, CountUp, Tabs, Mosaic, Icon } from "../components/ui.jsx";
+import { T, SmartLink, srcSetFor, Eyebrow, SectionHead, CtaBanner, PathwayCard, NewsCard, CountUp, Tabs, Mosaic, Icon } from "../components/ui.jsx";
 
 function useCycle(length, ms) {
   const [i, setI] = useState(0);
@@ -18,8 +18,34 @@ function useCycle(length, ms) {
   return i;
 }
 
+// "At a Glance" background version: "color" (more to come)
+const GLANCE_BG = "color";
+
+// Banner extras being tried one at a time — switch on/off here.
+const BANNER = { quickLinks: true, crest: false, captions: false, ribbon: false };
+const RIBBON = { text: "Admissions Open 2027–28", to: "/admissions" };
+
+const HERO_LINKS = [
+  ["Admissions", "Begin the process", "/admissions"],
+  ["Class XI–XII", "NEET & JEE Preparation", "/academics#entrance"],
+  ["Download", "+1 Registration Form", SITE.registrationForm],
+];
+
+// Hero photo slider: auto-advances every SLIDE_MS; the arrows move it and restart the timer.
+const SLIDE_MS = 4000;
+function useSlider(length) {
+  const [state, setState] = useState({ cur: 0, last: -1, tick: 0 });
+  const go = (d, manual) => setState((s) => ({ cur: (s.cur + d + length) % length, last: s.cur, tick: manual ? s.tick + 1 : s.tick }));
+  useEffect(() => {
+    if (length < 2) return;
+    const t = setInterval(() => go(1), SLIDE_MS);
+    return () => clearInterval(t);
+  }, [length, state.tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  return [state.cur, state.last, go, state.tick];
+}
+
 function Hero() {
-  const slide = useCycle(heroSlides.length, 6000);
+  const [slide, lastSlide, goSlide, tick] = useSlider(heroSlides.length);
   const word = useCycle(heroWords.length, 2800);
   const [prevWord, setPrevWord] = useState(-1);
   const mounted = useRef(false);
@@ -34,8 +60,7 @@ function Hero() {
     <section className="hero">
       <div className="hero__media" aria-hidden="true">
         {heroSlides.map((s, i) => {
-          const prev = (slide - 1 + heroSlides.length) % heroSlides.length;
-          const cls = i === slide ? " is-active" : i === prev && heroSlides.length > 1 ? " is-prev" : "";
+          const cls = i === slide ? " is-active" : i === lastSlide ? " is-prev" : "";
           return (
             <div key={s.src} className={`hero__slide${cls}`}
               style={{ backgroundImage: `url('${img(s.src)}')`, backgroundPosition: s.position || "center 25%" }} />
@@ -43,6 +68,14 @@ function Hero() {
         })}
       </div>
       <div className="hero__content wrap">
+        {/* Banner option 4: Admissions Open ribbon */}
+        {BANNER.ribbon && (
+          <Link className="hero__ribbon" to={RIBBON.to}>
+            <span className="hero__ribbon-dot" aria-hidden="true" />
+            {RIBBON.text}
+            <span className="hero__ribbon-arrow" aria-hidden="true">→</span>
+          </Link>
+        )}
         <p className="hero__kicker">Since 1985 · Karaikudi</p>
         <h1 className="display hero__title">
           At Alagappa, we're all about
@@ -57,7 +90,37 @@ function Hero() {
           <Link className="btn btn--gold" to="/admissions">Begin Your Journey</Link>
           <Link className="btn btn--outline" to="/about">Meet Alagappa</Link>
         </div>
+        {/* Banner option 1: quick-link cards */}
+        {BANNER.quickLinks && <div className="hero__quick">
+          {HERO_LINKS.map(([kicker, title, to]) => (
+            <SmartLink key={title} className="hero__quick-card" to={to}>
+              <small>{kicker}</small>
+              <b>{title} <span aria-hidden="true">→</span></b>
+            </SmartLink>
+          ))}
+        </div>}
       </div>
+      {/* Banner option 2: school crest + motto */}
+      {BANNER.crest && (
+        <div className="hero__crest" aria-hidden="true">
+          <div className="hero__crest-ring"><img src={SITE.logo} alt="" /></div>
+          <p>{SITE.motto.map((m, i) => <span key={m}>{i > 0 && <i>✦</i>}{m}</span>)}</p>
+        </div>
+      )}
+      {/* Banner option 3: slide caption + progress bar */}
+      {BANNER.captions && (
+        <div className="hero__caption" aria-live="polite">
+          <p key={slide}><span>▸</span> {heroSlides[slide].caption}</p>
+          <div className="hero__progress"><i key={`${slide}-${tick}`} style={{ animationDuration: `${SLIDE_MS}ms` }} /></div>
+        </div>
+      )}
+      {heroSlides.length > 1 && (
+        <div className="hero__nav">
+          <button aria-label="Previous photo" onClick={() => goSlide(-1, true)}>←</button>
+          <span aria-hidden="true"><b>{String(slide + 1).padStart(2, "0")}</b> / {String(heroSlides.length).padStart(2, "0")}</span>
+          <button aria-label="Next photo" onClick={() => goSlide(1, true)}>→</button>
+        </div>
+      )}
       <a className="hero__scroll" href="#intro">Scroll</a>
     </section>
   );
@@ -215,7 +278,7 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section className="glance">
+      <section className="glance" data-bg={GLANCE_BG}>
         <div className="wrap">
           <h2 className="glance__title">Alagappa at a Glance</h2>
           <div className="glance__body">
@@ -267,6 +330,32 @@ export default function Home() {
               </div>
             </>
           )} />
+        </div>
+      </section>
+
+      {/* NEET & JEE preparation (details on Academics → #entrance) */}
+      <section className="section bg-green entrance-band">
+        <div className="wrap entrance-band__inner">
+          <div className="reveal">
+            <Eyebrow>NEET & JEE Preparation</Eyebrow>
+            <h2 className="h2">Aim for Medicine and Engineering, right from Class XI.</h2>
+            <p className="lead">Entrance preparation runs alongside the Higher Secondary syllabus, with practice tests, doubt clearing and personal guidance.</p>
+            <div className="entrance-band__btns">
+              <Link className="btn btn--gold" to="/academics#entrance">How We Prepare</Link>
+            </div>
+          </div>
+          <div className="entrance-band__exams">
+            {entranceExams.map((e, i) => (
+              <Link key={e.exam} to="/academics#entrance" className={`entrance-band__exam reveal reveal-delay-${i + 1}`}>
+                <span className="entrance-band__badge">{e.exam}</span>
+                <div>
+                  <h3>{e.exam}</h3>
+                  <p>{e.goal}</p>
+                  <small>{e.subjects.join(" · ")}</small>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -375,7 +464,7 @@ export default function Home() {
         eyebrow="Admissions Open"
         title="Your child's story begins at Alagappa."
         text="Join a community that has been shaping bright futures in Karaikudi since 1985."
-        actions={[["Enquire", "/contact#enquire"], ["Visit", "/contact"]]}
+        actions={[["Admissions", "/admissions"], ["Visit Us", "/contact"]]}
       />
     </>
   );

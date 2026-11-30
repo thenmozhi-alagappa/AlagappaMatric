@@ -26,8 +26,7 @@ export default function Admissions() {
             ))}
           </div>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 32 }}>
-            <Link className="btn btn--green" to="/contact#enquire">Enquire Now</Link>
-            <a className="btn btn--outline" href={SITE.registrationForm} target="_blank" rel="noopener noreferrer">+1 Registration Form (PDF)</a>
+            <a className="btn btn--green" href={SITE.registrationForm} target="_blank" rel="noopener noreferrer">+1 Registration Form (PDF)</a>
           </div>
         </div>
       </section>
@@ -56,7 +55,7 @@ export default function Admissions() {
 
       <CtaBanner image="/images/life/primary-trio-1800.jpg" eyebrow="Questions?" title="Our admissions team is here to help."
         text={`Call ${SITE.phones[0]} or write to us, and we'll guide you through every step.`}
-        actions={[["Enquire", "/contact#enquire"], ["Visit", "/contact"]]} />
+        actions={[["Visit Us", "/contact"]]} />
     </>
   );
 }

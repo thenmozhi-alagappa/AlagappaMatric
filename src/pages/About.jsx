@@ -57,7 +57,7 @@ export default function About() {
               <span className="leader-card__role">{principal.role}</span>
               <span className="leader-card__quals">{principal.quals}</span>
               {principal.message.map((t, i) => <p key={i} className={i === 0 ? "leader-card__salute" : undefined}>{t}</p>)}
-              <p className="leader-card__sign"><b>{principal.name}</b><br />{principal.role.toUpperCase()}</p>
+              <p className="leader-card__sign">Warm regards,<br /><b>{principal.signName}</b><br />{principal.role}, {SITE.fullName}</p>
               {(principal.email || principal.phone) && (
                 <p className="leader-card__contact">
                   {principal.email && <a href={`mailto:${principal.email}`}>{principal.email}</a>}

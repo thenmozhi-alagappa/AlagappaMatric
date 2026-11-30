@@ -1,5 +1,5 @@
 import { SITE, img } from "../data/site.js";
-import { subjectGroups, concessions, toppers, toppersYear, resultHighlights } from "../data/content.js";
+import { subjectGroups, entranceExams, entranceSupport, concessions, toppers, toppersYear, resultHighlights } from "../data/content.js";
 import { T, srcSetFor, Eyebrow, SectionHead, PageHero, CtaBanner } from "../components/ui.jsx";
 
 const STAGES = [
@@ -62,6 +62,31 @@ export default function Academics() {
         </div>
       </section>
 
+      <section className="section bg-cream" id="entrance">
+        <div className="wrap">
+          <SectionHead eyebrow="NEET & JEE Preparation" title="Ready for the entrance exams that matter."
+            lead="Alongside the Higher Secondary syllabus, students are prepared for the national entrance examinations for Medicine and Engineering." />
+          <div className="exam-cards">
+            {entranceExams.map((e, i) => (
+              <article key={e.exam} className={`exam-card reveal reveal-delay-${i}`}>
+                <div className="exam-card__head">
+                  <span className="exam-card__badge">{e.exam}</span>
+                  <div><h3>{e.exam}</h3><small>{e.full}</small></div>
+                </div>
+                <p>{e.goal}</p>
+                <div className="exam-card__subjects">{e.subjects.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
+                <p className="exam-card__groups"><b>Suits:</b> {e.groups}</p>
+              </article>
+            ))}
+          </div>
+          <div className="cards cards--4" style={{ marginTop: 28 }}>
+            {entranceSupport.map(([t, p], i) => (
+              <div key={t} className={`card reveal reveal-delay-${i % 4}`}><h3>{t}</h3><p>{p}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section bg-green" id="results">
         <div className="wrap">
           <SectionHead eyebrow={`Exam Results · ${toppersYear}`} title="Our toppers." />
@@ -114,7 +139,7 @@ export default function Academics() {
       </section>
 
       <CtaBanner image="/images/life/students-group-2-1800.jpg" title="Ready to join our next batch of achievers?"
-        actions={[["Admissions", "/admissions"], ["Enquire", "/contact#enquire"]]} />
+        actions={[["Admissions", "/admissions"]]} />
     </>
   );
 }

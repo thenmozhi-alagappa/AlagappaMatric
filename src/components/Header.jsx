@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SITE, NAV, UTILITY, img } from "../data/site.js";
 import { SmartLink } from "./ui.jsx";
+import { marquee } from "../data/content.js";
 
 export function Brand() {
   const [logoOk, setLogoOk] = useState(true);
@@ -81,13 +82,29 @@ export default function Header() {
           </nav>
           <div className="header-cta">
             <Link className="btn btn--outline btn--sm" to="/contact#enquire">Enquire</Link>
-            <button ref={openBtn} className="menu-toggle" aria-controls="flyout" aria-expanded={open} onClick={() => setOpen(true)}>
-              <span className="menu-toggle__label">Menu</span>
+            <button ref={openBtn} className="menu-toggle" aria-label="Open menu" aria-controls="flyout" aria-expanded={open} onClick={() => setOpen(true)}>
               <span className="menu-toggle__bars"><span /><span /><span /></span>
             </button>
           </div>
         </div>
       </header>
+
+      {marquee.length > 0 && (
+        <div className="marquee" aria-label="Announcements">
+          <span className="marquee__label">Latest</span>
+          <div className="marquee__viewport">
+            <div className="marquee__track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                  {marquee.map(([text, to]) => (
+                    <li key={text}><SmartLink to={to} tabIndex={copy === 1 ? -1 : undefined}>{text}</SmartLink></li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className={`flyout${open ? " is-open" : ""}`} id="flyout" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden={!open}>
         <div className="flyout__media" style={{ backgroundImage: `url('${img("/images/founders/alagappa-chettiar-sketch-1800.jpg")}')` }}>
